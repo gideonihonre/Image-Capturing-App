@@ -33,7 +33,7 @@ const Dashboard = () => {
       </p>
 
       {/* Webcam Capture Section */}
-      <div className="bg-white rounded-lg shadow-md p-4 sm:p-6">
+      <div className="bg-white rounded-lg shadow-md p-4 sm:p-6 w-full max-w-md mx-auto">
         <WebcamCapture />
       </div>
     </div>

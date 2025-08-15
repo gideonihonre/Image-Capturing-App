@@ -1,7 +1,6 @@
 import React, { useRef, useState } from "react"
 import styled from "styled-components"
 
-// ===== Styled Components =====
 const WebcamContainer = styled.div`
   position: relative;
   width: 100%;
@@ -14,7 +13,7 @@ const WebcamContainer = styled.div`
   @media (max-width: 640px) {
     max-width: 100%;
     border-radius: 0;
-    height: 100vh;
+    height: 300px; /* Reduced height for mobile but leaves room for button */
   }
 `
 
@@ -46,7 +45,7 @@ const WebcamCanvas = styled.canvas`
 
 const WebcamButton = styled.button`
   position: absolute;
-  bottom: 20px;
+  bottom: 10px; /* keeps button inside the webcam box */
   left: 50%;
   transform: translateX(-50%);
   background-color: white;
@@ -67,11 +66,9 @@ const WebcamButton = styled.button`
 
   @media (max-width: 640px) {
     padding: 7px 14px;
-    font-size: 9px;
+    font-size: 12px;
   }
 `
-
-// ===== Component Logic =====
 const WebcamCapture = () => {
   const videoRef = useRef(null)
   const canvasRef = useRef(null)
