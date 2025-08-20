@@ -1,11 +1,30 @@
-import React, { useEffect } from "react"
+import React, { useEffect, useState } from "react"
 import { UserAuth } from "../context/AuthContext.jsx"
 import WebcamCapture from "../components/WebcamCapture.jsx"
+import Button from "../components/Button.jsx"
 import { useNavigate } from "react-router-dom"
 
 const Dashboard = () => {
   const { session, signOut } = UserAuth()
+  const [isLoading, setIsLoading] = useState(false)
+  const [capturedImage, setCapturedImage] = useState(null)
+
   const navigate = useNavigate()
+
+  const handleGenerateModels = () => {
+    if (!capturedImage) {
+      alert("Please capture an image first!")
+      return
+    }
+
+    setIsLoading(true) // show "Loading..."
+
+    // simulate a short delay before navigating
+    setTimeout(() => {
+      navigate("/models", { state: { capturedImage } })
+      setIsLoading(false) // reset when leaving (optional, since page will change)
+    }, 1000)
+  }
 
   useEffect(() => {
     if (!session) {
@@ -15,7 +34,6 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 sm:px-6 lg:px-8 py-6">
-      {/* Top Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
         <h1 className="text-2xl sm:text-3xl font-bold">Dashboard</h1>
         <button
@@ -25,16 +43,15 @@ const Dashboard = () => {
           Sign Out
         </button>
       </div>
-
-      {/* Welcome Text */}
       <p className="text-base sm:text-lg mb-6">
         Welcome to your dashboard,{" "}
         <span className="font-semibold">{session?.user?.email}</span>
       </p>
-
-      {/* Webcam Capture Section */}
-      <div className="bg-white rounded-lg shadow-md p-4 sm:p-6 w-full max-w-md mx-auto">
-        <WebcamCapture />
+      <div className="bg-white rounded-full w-88 h-88 flex items-center justify-center mx-auto shadow-lg">
+        <WebcamCapture onCapture={setCapturedImage} />
+        <Button onClick={handleGenerateModels} disabled={isLoading}>
+          {isLoading ? "Loading..." : "Generate Models"}
+        </Button>
       </div>
     </div>
   )

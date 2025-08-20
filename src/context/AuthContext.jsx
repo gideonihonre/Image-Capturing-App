@@ -1,11 +1,10 @@
-import { createContext, useEffect, useState, useContext, Children } from "react"
+import { createContext, useEffect, useState, useContext } from "react"
 import { supabase } from "../supabase"
 const AuthContext = createContext()
 
 export const AuthContextProvider = ({ children }) => {
   const [session, setSession] = useState(null)
 
-  // sign up user
   const signUpNewUser = async (email, password) => {
     const { data, error } = await supabase.auth.signUp({
       email: email,
@@ -19,7 +18,6 @@ export const AuthContextProvider = ({ children }) => {
     return { success: true, data }
   }
 
-  // Sign in
   const signInUser = async (email, password) => {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -28,15 +26,13 @@ export const AuthContextProvider = ({ children }) => {
       })
 
       if (error) {
-        console.error("Sign-in error:", error.message) // Log the error for debugging
-        return { success: false, error: error.message } // Return the error
+        console.error("Sign-in error:", error.message)
+        return { success: false, error: error.message }
       }
 
-      // If no error, return success
       console.log("Sign-in success:", data)
-      return { success: true, data } // Return the user data
+      return { success: true, data }
     } catch (error) {
-      // Handle unexpected issues
       console.error("Unexpected error during sign-in:", error.message)
       return {
         success: false,
@@ -47,26 +43,31 @@ export const AuthContextProvider = ({ children }) => {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
-      console.log("Initial session:", session);
+      console.log("Initial session:", session)
       setSession(session)
     })
 
     supabase.auth.onAuthStateChange((_event, session) => {
-      console.log("Auth state changed, new session:", session);
+      console.log("Auth state changed, new session:", session)
       setSession(session)
     })
   }, [])
 
-  // Sign out
   async function signOut() {
     const { error } = await supabase.auth.signOut()
     if (error) {
       console.error("Error signing out:", error)
     }
   }
+
   return (
     <AuthContext.Provider
-      value={{ session, signUpNewUser, signOut, signInUser }}
+      value={{
+        session,
+        signUpNewUser,
+        signOut,
+        signInUser
+      }}
     >
       {children}
     </AuthContext.Provider>

@@ -1,80 +1,11 @@
 import React, { useRef, useState } from "react"
-import styled from "styled-components"
+import Button from "./Button"
 
-const WebcamContainer = styled.div`
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
-  background: #000;
-  border-radius: 12px;
-  overflow: hidden;
-
-  @media (max-width: 640px) {
-    max-width: 100%;
-    border-radius: 0;
-    height: 300px; /* Reduced height for mobile but leaves room for button */
-  }
-`
-
-const WebcamVideo = styled.video`
-  width: 100%;
-  height: auto;
-  display: block;
-  background: #000;
-
-  @media (max-width: 640px) {
-    height: 100%;
-    object-fit: cover;
-  }
-`
-
-const PreviewImg = styled.img`
-  width: 100%;
-  display: block;
-
-  @media (max-width: 640px) {
-    height: 100%;
-    object-fit: cover;
-  }
-`
-
-const WebcamCanvas = styled.canvas`
-  display: none;
-`
-
-const WebcamButton = styled.button`
-  position: absolute;
-  bottom: 10px; /* keeps button inside the webcam box */
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: white;
-  color: black;
-  border: none;
-  border-radius: 25px;
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
-
-  &:hover {
-    background-color: black;
-    color: white;
-  }
-
-  @media (max-width: 640px) {
-    padding: 7px 14px;
-    font-size: 12px;
-  }
-`
-const WebcamCapture = () => {
+const WebcamCapture = ({ onCapture }) => {
   const videoRef = useRef(null)
   const canvasRef = useRef(null)
   const [mediaStream, setMediaStream] = useState(null)
   const [capturedImage, setCapturedImage] = useState(null)
-
   const startWebcam = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true })
@@ -107,6 +38,7 @@ const WebcamCapture = () => {
         const imageDataUrl = canvas.toDataURL("image/jpeg")
 
         setCapturedImage(imageDataUrl)
+        onCapture?.(imageDataUrl)
         stopWebcam()
       }
     }
@@ -115,27 +47,43 @@ const WebcamCapture = () => {
   const resetState = () => {
     stopWebcam()
     setCapturedImage(null)
+    onCapture?.(null)
   }
 
   return (
-    <WebcamContainer>
+    <div
+      className="
+       relative w-[300px] h-[300px]  bg-black 
+        rounded-full overflow-hidden 
+      "
+    >
       {capturedImage ? (
         <>
-          <PreviewImg src={capturedImage} alt="Captured" />
-          <WebcamButton onClick={resetState}>Retake</WebcamButton>
+          <img
+            src={capturedImage}
+            alt="Captured"
+            className="w-full h-full object-cover rounded-full"
+          />
+          <Button onClick={resetState}>Retake</Button>
         </>
       ) : (
         <>
-          <WebcamVideo ref={videoRef} autoPlay muted playsInline />
-          <WebcamCanvas ref={canvasRef} />
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            playsInline
+            className="w-full h-full object-cover rounded-full"
+          />
+          <canvas ref={canvasRef} className="hidden" />
           {!mediaStream ? (
-            <WebcamButton onClick={startWebcam}>Start Webcam</WebcamButton>
+            <Button onClick={startWebcam}>Start</Button>
           ) : (
-            <WebcamButton onClick={captureImage}>Capture</WebcamButton>
+            <Button onClick={captureImage}>Capture</Button>
           )}
         </>
       )}
-    </WebcamContainer>
+    </div>
   )
 }
 

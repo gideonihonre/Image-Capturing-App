@@ -42,7 +42,6 @@ const Auth = () => {
   return (
     <div className="h-screen w-full flex items-center justify-center px-4 bg-gray-50">
       <div className="rounded-lg border border-gray-300 bg-white p-6 sm:p-8 shadow-md w-full max-w-sm sm:max-w-md md:max-w-lg">
-        {/* Heading */}
         <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-center">
           Welcome
         </h2>
@@ -50,7 +49,6 @@ const Auth = () => {
           Sign into your account or make a new one
         </p>
 
-        {/* Mode Switch Buttons */}
         <div className="flex justify-center my-4">
           <div className="bg-gray-100 mx-1 w-full rounded-md overflow-hidden flex">
             <button
@@ -72,7 +70,6 @@ const Auth = () => {
           </div>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSubmit}>
           <div>
             <h3 className="text-left font-semibold text-sm sm:text-base">
@@ -100,10 +97,8 @@ const Auth = () => {
             />
           </div>
 
-          {/* Error Message */}
           {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
 
-          {/* Submit Button */}
           <div>
             <button
               type="submit"
